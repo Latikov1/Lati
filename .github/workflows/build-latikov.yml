@@ -33,7 +33,8 @@ jobs:
         run: |
           if (Test-Path .\launcher\package.json) {
             cd .\launcher
-            npm install
+            npm install -g pnpm
+          npm install
             npm run tauri build
           } elseif (Test-Path .\launcher\src-tauri\Cargo.toml) {
             cd .\launcher\src-tauri
@@ -52,4 +53,5 @@ jobs:
             launcher/src-tauri/target/release/bundle/**
             launcher/target/release/*.exe
           if-no-files-found: warn
+
 
