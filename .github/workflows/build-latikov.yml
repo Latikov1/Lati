@@ -1,0 +1,54 @@
+﻿name: Build LatiKov Launcher
+
+on:
+  push:
+    branches: [ "main" ]
+  workflow_dispatch:
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Setup Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Check launcher files
+        shell: pwsh
+        run: |
+          Get-ChildItem -Path .\launcher -Force
+          if (Test-Path .\launcher\src-tauri\Cargo.toml) {
+            Get-Content .\launcher\src-tauri\Cargo.toml -TotalCount 30
+          }
+
+      - name: Build Tauri app if configured
+        shell: pwsh
+        run: |
+          if (Test-Path .\launcher\package.json) {
+            cd .\launcher
+            npm install
+            npm run tauri build
+          } elseif (Test-Path .\launcher\src-tauri\Cargo.toml) {
+            cd .\launcher\src-tauri
+            cargo build --release
+          } else {
+            Write-Host "No package.json or src-tauri/Cargo.toml found under launcher"
+          }
+
+      - name: Upload build artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: latikov-windows-build
+          path: |
+            launcher/src-tauri/target/release/*.exe
+            launcher/src-tauri/target/release/bundle/**
+            launcher/target/release/*.exe
+          if-no-files-found: warn
