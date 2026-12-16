@@ -1,4 +1,4 @@
-use super::*;
+﻿use super::*;
 
 pub(super) const RAW_MOUSE_THREAD: &str = "LARP_MOUSE_RAW_THREAD";
 
@@ -193,7 +193,7 @@ pub(super) fn build(
         );
         #[cfg(windows)]
         anyhow::bail!(
-            "Missing 'shader-replace' folder next to vodka.exe ({}). Extract the full vodka-win64.zip archive (including the shader-replace folder) into one folder, not just the .exe files.",
+            "Missing 'shader-replace' folder next to LATIKOV.exe ({}). Extract the full LATIKOV-win64.zip archive (including the shader-replace folder) into one folder, not just the .exe files.",
             root.join("shader-replace").display()
         );
     };
@@ -485,3 +485,4 @@ pub(super) fn build(
     }
     Ok(child)
 }
+

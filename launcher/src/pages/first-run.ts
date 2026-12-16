@@ -1,4 +1,4 @@
-import { renderRunnerSetup, requiredSetupFailure, runnerBlocked } from '../runner-settings'
+﻿import { renderRunnerSetup, requiredSetupFailure, runnerBlocked } from '../runner-settings'
 import type { ImportResult } from '../api/saves'
 import { backendText } from '../backend-text'
 import { icons } from '../controls'
@@ -37,7 +37,7 @@ export function firstRunReady(): boolean {
 }
 
 export function firstRunSubtitle(): string {
-  return t('VODKA finds most things on its own.')
+  return t('LATIKOV finds most things on its own.')
 }
 
 export function firstRunPlayHint(): string {
@@ -77,7 +77,7 @@ function takeStepError(before: typeof state.notice): string | undefined {
 function setupBlocked(action: string): boolean {
   if (!state.firstRunPending || state.updateInstalling || state.setupBusy || finishing) return true
   if (action === 'finish' || action === 'skip') return false
-  if ((action === 'gameDir' || action === 'larpExe') && state.pathStates[action].detail === 'Checking…') return true
+  if ((action === 'gameDir' || action === 'larpExe') && state.pathStates[action].detail === 'Checkingâ€¦') return true
   return isBusyProcess() || state.runtimeBusy || (action === 'prepare' && state.modsBusy)
 }
 
@@ -100,17 +100,17 @@ function pathStep(key: SetupPath, current: boolean): string {
   const game = key === 'gameDir'
   const check = state.pathStates[key]
   const done = check.state === 'ok'
-  const checking = check.detail === 'Checking…'
+  const checking = check.detail === 'Checkingâ€¦'
   const facts = state.boot?.platform
   const fixed = !game && facts && !facts.pickers.some(([id]) => id === key)
   const file = game && facts?.pickers.some(([id, type]) => id === key && type === 'fileOrDirectory')
   const path = (game && state.config.linux?.gameFile) || state.config.paths[key]
-  const title = file ? t('Choose your game folder or file') : game ? t('Choose your game folder') : done ? t('VODKA core found') : t('VODKA core')
+  const title = file ? t('Choose your game folder or file') : game ? t('Choose your game folder') : done ? t('LATIKOV core found') : t('LATIKOV core')
   const error = pathError?.key === key ? pathError.message : check.state === 'error' ? check.detail : ''
   const detail = done
-    ? `<small><bdi dir="ltr" class="save-path">${esc(path)}</bdi>${check.version ? ' · ' + tx('Version {0}', check.version) : ''}</small>`
-    : checking ? `<small>${tx('Checking…')}</small>`
-    : error ? '' : `<small>${file ? tx('Choose the game executable or its folder') : game ? tx('Select the folder where the game is installed.') : tx('Choose the VODKA core from your installation.')}</small>`
+    ? `<small><bdi dir="ltr" class="save-path">${esc(path)}</bdi>${check.version ? ' Â· ' + tx('Version {0}', check.version) : ''}</small>`
+    : checking ? `<small>${tx('Checkingâ€¦')}</small>`
+    : error ? '' : `<small>${file ? tx('Choose the game executable or its folder') : game ? tx('Select the folder where the game is installed.') : tx('Choose the LATIKOV core from your installation.')}</small>`
   if (fixed && !done) {
     return step(2, current ? 'now' : 'later', title, checking ? detail : errorLine(error || t('Check the bundled core and extract the complete archive.')),
       facts.runtimeDir && !checking ? `<button type="button" class="btn sm" data-runner-action="repair"${runnerBlocked() ? ' disabled' : ''}>${tx('Use bundled core')}</button>` : '')
@@ -125,7 +125,7 @@ function pathStep(key: SetupPath, current: boolean): string {
 
 function pathIssue(key: 'dataDir' | 'cacheDir'): string {
   const check = state.pathStates[key]
-  if (check.state === 'ok' || check.detail === 'Checking…') return ''
+  if (check.state === 'ok' || check.detail === 'Checkingâ€¦') return ''
   const description = key === 'dataDir' ? t('Data directory: {0}', backendText(check.detail)) : t('Cache directory: {0}', backendText(check.detail))
   return `<div class="setup-extra-issue">${errorLine(description)}
     <button type="button" class="link-btn" data-jump-settings="folders" data-focus-path="${key}">${tx('Fix in Settings')}</button>
@@ -156,20 +156,20 @@ function savesStep(): string {
   let detail = ''
   let actions = skip
   if (importing) {
-    detail = `<small role="status" id="setup-import-status">${state.setupBusy === 'saves-preview' ? tx('Checking…') : tx('Importing saves…')}</small>`
+    detail = `<small role="status" id="setup-import-status">${state.setupBusy === 'saves-preview' ? tx('Checkingâ€¦') : tx('Importing savesâ€¦')}</small>`
   } else if (sources.length) {
-    const description = (src: typeof sources[number]) => tx('{0} · {1} · newest {2}', t(src.label), slotCount(src.slots), saveDate(src.newest))
+    const description = (src: typeof sources[number]) => tx('{0} Â· {1} Â· newest {2}', t(src.label), slotCount(src.slots), saveDate(src.newest))
     detail = sources.length === 1 ? `<small>${description(sources[0])}</small>` : `
       <div class="select-wrap">
         <select class="select-native" id="setup-source" aria-label="${tx('Save source')}"${disabled}>
-          ${sources.map(src => `<option value="${esc(src.dataDir)}"${src.dataDir === selectedSource ? ' selected' : ''}>${description(src)} · ${esc(src.dataDir)}</option>`).join('')}
+          ${sources.map(src => `<option value="${esc(src.dataDir)}"${src.dataDir === selectedSource ? ' selected' : ''}>${description(src)} Â· ${esc(src.dataDir)}</option>`).join('')}
         </select>
         <span class="select-chevron">${icons.chevron}</span>
       </div>`
     actions += `<button type="button" class="btn sm primary" id="setup-import" data-onboard="import" data-destination="${esc(dataDir)}"
-      data-source="${esc(sources[0].dataDir)}"${disabled}>${tx('Import…')}</button>`
+      data-source="${esc(sources[0].dataDir)}"${disabled}>${tx('Importâ€¦')}</button>`
   } else if (state.saveSources === null) {
-    detail = `<small role="status">${tx('Looking for saves…')}</small>`
+    detail = `<small role="status">${tx('Looking for savesâ€¦')}</small>`
   } else if (error) {
     actions += `<button type="button" class="btn sm" data-onboard="retry"${disabled}>${tx('Try again')}</button>`
   } else {
@@ -213,13 +213,13 @@ function pcNote(): string {
   const issue = optional.find(check => check.status === 'bad') ?? optional.find(check => check.status === 'warn')
   return `<div class="setup-pc-note" role="note">
     ${icons.setup}
-    <span>${issue ? tx('{0} · Review later in System.', t(issue.title)) : tx('PC recommendations are optional.')}</span>
+    <span>${issue ? tx('{0} Â· Review later in System.', t(issue.title)) : tx('PC recommendations are optional.')}</span>
     <button type="button" class="btn sm" id="review-pc" data-tab="System">${tx('Review')}</button>
   </div>`
 }
 
 export function renderFirstRunSetup(): string {
-  return `<section class="onboarding-card guided-setup" aria-label="${tx('Set up VODKA')}">
+  return `<section class="onboarding-card guided-setup" aria-label="${tx('Set up LATIKOV')}">
     <ol class="setup-steps">
       ${pathStep('gameDir', true)}
       ${pathStep('larpExe', state.pathStates.gameDir.state === 'ok')}
@@ -317,3 +317,4 @@ export async function runFirstRunAction(button: HTMLButtonElement, pick: PickPat
     }
   }
 }
+

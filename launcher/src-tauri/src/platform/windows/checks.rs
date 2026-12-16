@@ -1,4 +1,4 @@
-pub(crate) use super::pagefile::*;
+﻿pub(crate) use super::pagefile::*;
 use crate::{
     config::Config,
     pcsetup::{
@@ -148,7 +148,7 @@ pub(crate) fn facts() -> Facts {
 }
 
 /// NVIDIA's version from the user-mode driver version `a.b.c.d` (e.g.
-/// 32.0.15.7216 → 572.16): the last digit of `c` and the four of `d`.
+/// 32.0.15.7216 â†’ 572.16): the last digit of `c` and the four of `d`.
 pub(crate) fn nvidia_version(umd: u64) -> (u32, u32) {
     let c = ((umd >> 16) & 0xffff) as u32;
     let d = (umd & 0xffff) as u32;
@@ -171,14 +171,14 @@ pub(crate) fn check_gpu(facts: &Facts) -> Check {
     if facts.gpu.is_empty() {
         return Check::new("gpu", title, Status::Info, "Could not be read.");
     }
-    let vram = format!("{} · {:.0} GB VRAM", facts.gpu, facts.vram_gb);
+    let vram = format!("{} Â· {:.0} GB VRAM", facts.gpu, facts.vram_gb);
     match facts.vendor {
         0x10de => Check::new("gpu", title, Status::Ok, vram),
         0x1002 => Check::new(
             "gpu",
             title,
             Status::Info,
-            format!("{vram} · AMD Radeon (Experimental)"),
+            format!("{vram} Â· AMD Radeon (Experimental)"),
         ),
         _ => Check::new("gpu", title, Status::Warn, vram),
     }
@@ -219,7 +219,7 @@ pub(crate) fn check_nvprofile(facts: &Facts, exe: &Path, root: &Path) -> Option<
 pub(crate) fn nvprofile_check(code: Option<i32>) -> Check {
     let title = "NVIDIA shader cache profile";
     match code {
-        Some(0) => Check::new("nvprofile", title, Status::Ok, "The driver's shader heap is raised for vodka.exe (fewer 0x887A0005 device resets)."),
+        Some(0) => Check::new("nvprofile", title, Status::Ok, "The driver's shader heap is raised for LATIKOV.exe (fewer 0x887A0005 device resets)."),
         Some(2) => Check::new("nvprofile", title, Status::Warn, "The driver's shader heap is at its default 512 MB: 8 GB cards can hit 0x887A0005 device resets.")
             .fix("Apply NVIDIA profile", true, false),
         _ => Check::new("nvprofile", title, Status::Info, "Could not be checked."),
@@ -326,7 +326,7 @@ pub(crate) fn check_gpu_preference(facts: &Facts, exe: &Path) -> Option<Check> {
 }
 
 pub(crate) fn gpu_pref_check(value: Option<&str>) -> Check {
-    let title = "GPU used by vodka.exe";
+    let title = "GPU used by LATIKOV.exe";
     let Some(value) = value else {
         return Check::new("gpupref", title, Status::Info, "Could not be checked.");
     };
@@ -424,7 +424,7 @@ pub(crate) fn check_controllers(procs: &[String]) -> Check {
             "remappers",
             title,
             Status::Ok,
-            "None running. If buttons still feel swapped, turn off Steam Input for VODKA (when added to Steam) and the controller's own remap app (e.g. SCUF).",
+            "None running. If buttons still feel swapped, turn off Steam Input for LATIKOV (when added to Steam) and the controller's own remap app (e.g. SCUF).",
         )
     } else {
         Check::new(
@@ -432,7 +432,7 @@ pub(crate) fn check_controllers(procs: &[String]) -> Check {
             title,
             Status::Warn,
             format!(
-                "{} running: it can swap triggers and bumpers or send each button twice. Close it while playing (VODKA reads Xbox, PlayStation and most pads directly).",
+                "{} running: it can swap triggers and bumpers or send each button twice. Close it while playing (LATIKOV reads Xbox, PlayStation and most pads directly).",
                 found.join(", ")
             ),
         )
@@ -581,7 +581,7 @@ pub(crate) fn apply(id: &str, config: &Config, root: &Path) -> Result<String> {
         }
         SetupFix::GpuPref(exe) => {
             set_gpu_pref_high(exe).context("Windows refused the GPU preference.")?;
-            Ok("vodka.exe now runs on the High performance GPU.".into())
+            Ok("LATIKOV.exe now runs on the High performance GPU.".into())
         }
         SetupFix::Shaders => crate::pcsetup::shaders::clean_shaders(config, root),
     }
@@ -620,3 +620,4 @@ mod tests {
         assert!(outer.contains("\u{2019}\u{2019}b"), "{outer}");
     }
 }
+

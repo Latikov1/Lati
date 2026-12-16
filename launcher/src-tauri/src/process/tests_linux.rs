@@ -1,4 +1,4 @@
-use super::*;
+﻿use super::*;
 use crate::{platform, tests_contract::isolated};
 use sha2::{Digest, Sha256};
 use std::os::unix::fs::{PermissionsExt, symlink};
@@ -14,16 +14,16 @@ fn fake_package(command: &mut Command, root: &Path) {
         &root.join("GE Proton"),
         &root.join("wine/drive_c"),
         &root.join("wine/dosdevices"),
-        &root.join("日本 '$ test/game"),
+        &root.join("æ—¥æœ¬ '$ test/game"),
     ] {
         fs::create_dir_all(dir).unwrap();
     }
     fs::write(
-        root.join("日本 '$ test/game").join(config::GAME_EXE),
+        root.join("æ—¥æœ¬ '$ test/game").join(config::GAME_EXE),
         b"game",
     )
     .unwrap();
-    fs::write(install.join("vodka.exe"), b"core").unwrap();
+    fs::write(install.join("LATIKOV.exe"), b"core").unwrap();
     fs::write(install.join("shader-replace/test.dxil"), b"shader").unwrap();
     fs::write(install.join("d3dcompiler_47.dll"), b"fixture").unwrap();
     let common = include_str!("../../../../linux/common.sh").replace(
@@ -82,12 +82,12 @@ echo 'prepared 2/2 shaders (2 cached, 0 newly translated, 3 pipelines, 0 skipped
 #[test]
 fn native_argv_environment_checks_and_fallback() {
     isolated(fake_package, |root| {
-        let base = root.join(".config/vodka");
+        let base = root.join(".config/LATIKOV");
         let mut c = Config::initial(&base);
-        assert_eq!(c.paths.larp_exe, root.join("install/vodka.exe"));
-        assert_eq!(c.paths.data_dir, root.join(".local/share/vodka/data"));
-        assert_eq!(c.paths.cache_dir, root.join(".cache/vodka"));
-        c.paths.game_dir = root.join("日本 '$ test");
+        assert_eq!(c.paths.larp_exe, root.join("install/LATIKOV.exe"));
+        assert_eq!(c.paths.data_dir, root.join(".local/share/LATIKOV/data"));
+        assert_eq!(c.paths.cache_dir, root.join(".cache/LATIKOV"));
+        c.paths.game_dir = root.join("æ—¥æœ¬ '$ test");
         c.linux.wine_prefix = root.join("wine");
         c.linux
             .pins
@@ -103,7 +103,7 @@ fn native_argv_environment_checks_and_fallback() {
             "inherited",
             ".local",
             ".cache",
-            "日本 '$ test/game/bindings.ini",
+            "æ—¥æœ¬ '$ test/game/bindings.ini",
         ] {
             assert!(!root.join(name).exists(), "{name}");
         }
@@ -219,7 +219,7 @@ fn native_argv_environment_checks_and_fallback() {
 #[test]
 fn migration_is_explicit_once_and_preserves_the_source() {
     isolated(fake_package, |root| {
-        let base = root.join(".config/vodka");
+        let base = root.join(".config/LATIKOV");
         fs::create_dir_all(&base).unwrap();
         let legacy = base.join("launcher.json");
         fs::write(&legacy, "bad").unwrap();
@@ -227,12 +227,12 @@ fn migration_is_explicit_once_and_preserves_the_source() {
         assert!(Config::load(&base).is_err());
         assert!(platform::accept(&base, true).is_err());
         assert!(!base.join("launcher-config.json").exists());
-        let old = r#"{"runner":"Wine","game":"~/日本 '$ test","future":5,"cache":"~/cache","mode":"Fast","wine_prefix":"~/wine"}"#;
+        let old = r#"{"runner":"Wine","game":"~/æ—¥æœ¬ '$ test","future":5,"cache":"~/cache","mode":"Fast","wine_prefix":"~/wine"}"#;
         fs::write(&legacy, old).unwrap();
         assert!(platform::prior(&base).unwrap().is_some());
         assert!(!base.join("launcher-config.json").exists());
         let c = platform::accept(&base, true).unwrap();
-        assert_eq!(c.paths.game_dir, root.join("日本 '$ test/game"));
+        assert_eq!(c.paths.game_dir, root.join("æ—¥æœ¬ '$ test/game"));
         assert_eq!(c.launch.prepare_mode, "fast");
         assert_eq!(c.paths.cache_dir, root.join("cache"));
         assert_eq!(fs::read_to_string(&legacy).unwrap(), old);
@@ -322,3 +322,4 @@ fn setup_guards_both_installations_and_rejects_untrusted_fixes() {
         }
     });
 }
+

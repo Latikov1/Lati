@@ -1,4 +1,4 @@
-use std::{
+﻿use std::{
     fs::{self, File},
     io::{Read, Seek, SeekFrom, Write},
     path::{Path, PathBuf},
@@ -87,7 +87,7 @@ const PACKAGES: &[Package] = &[
     Package {
         id: "agility",
         title: "Direct3D 12 Agility SDK 1.620.2",
-        detail: "Microsoft’s Direct3D 12 runtime.",
+        detail: "Microsoftâ€™s Direct3D 12 runtime.",
         folder: "D3D12",
         source: Source::Archive {
             url: "https://api.nuget.org/v3-flatcontainer/microsoft.direct3d.d3d12/1.620.2/microsoft.direct3d.d3d12.1.620.2.nupkg",
@@ -162,7 +162,7 @@ const PACKAGES: &[Package] = &[
         detail: "Reduces camera input latency on RTX cards (optional).",
         folder: "dlss",
         source: Source::Files {
-            base: "https://github.com/skuza-oss/vodka-runtimes/releases/download/latewarp-310.7",
+            base: "https://github.com/LATIKOV-oss/LATIKOV-runtimes/releases/download/latewarp-310.7",
         },
         members: &[Member::new(
             "nvngx_latewarp.dll",
@@ -208,7 +208,7 @@ const PACKAGES: &[Package] = &[
             pin: Some("032735c063d372d52961ca4583d449fa2f800be74d5d6373da3ee9b574bc0860"),
         },
         members: &[
-            // Use a private name so Windows only loads the DLL when VODKA requests it.
+            // Use a private name so Windows only loads the DLL when LATIKOV requests it.
             Member::new(
                 "dlssg_sm86.dll",
                 "version.dll",
@@ -259,7 +259,7 @@ const PACKAGES: &[Package] = &[
     Package {
         id: "fsr",
         title: "AMD FidelityFX 2.4.0",
-        detail: "FSR upscaling and 2× frame generation.",
+        detail: "FSR upscaling and 2Ã— frame generation.",
         folder: "fsr",
         source: Source::Files {
             base: "https://github.com/GPUOpen-LibrariesAndSDKs/FidelityFX-SDK/raw/7539ae8b6568ad29ed78a753404351daf3b5cca7/Kits/FidelityFX/signedbin",
@@ -730,7 +730,7 @@ fn install_one(
                 &dir,
                 url,
                 if package.is_nr() {
-                    "Downloading…"
+                    "Downloadingâ€¦"
                 } else {
                     "Downloading official archive"
                 },
@@ -900,3 +900,4 @@ mod tests {
         assert_eq!(fs::read_dir(temp.path()).unwrap().count(), 1);
     }
 }
+

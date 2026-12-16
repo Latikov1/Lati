@@ -1,4 +1,4 @@
-//! Only explicit UI commands can change the fixed desktop entry. The shortcut
+﻿//! Only explicit UI commands can change the fixed desktop entry. The shortcut
 //! targets this launcher, so moving settings or changing them needs no rewrite.
 use std::{fs, path::Path};
 #[cfg(test)]
@@ -136,8 +136,8 @@ mod tests {
         let desktop = tempfile::tempdir().unwrap();
         let exe = desktop
             .path()
-            .join("Portable VODKA 日本語")
-            .join("vodka-launcher.exe");
+            .join("Portable LATIKOV æ—¥æœ¬èªž")
+            .join("LATIKOV-launcher.exe");
         fs::create_dir(exe.parent().unwrap()).unwrap();
         fs::write(&exe, b"fixture").unwrap();
         (desktop, exe)
@@ -268,3 +268,4 @@ mod tests {
         assert!(!missing.exists());
     }
 }
+

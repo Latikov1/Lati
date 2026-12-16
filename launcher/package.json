@@ -1,5 +1,5 @@
-{
-  "name": "larp-launcher",
+﻿{
+  "name": "latikov-launcher",
   "version": "0.7.6",
   "private": true,
   "type": "module",
@@ -19,3 +19,4 @@
     "vite": "^7.3.0"
   }
 }
+

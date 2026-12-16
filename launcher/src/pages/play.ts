@@ -1,4 +1,4 @@
-import { backendText } from '../backend-text'
+﻿import { backendText } from '../backend-text'
 import { icons, segmentedTitleControls } from '../controls'
 import { updateFrameMetrics } from '../frameMetrics'
 import { graphicsPresets, matchesPreset, presetOverrides } from '../graphics-presets'
@@ -89,21 +89,21 @@ function updateShaderDrawer(): void {
   if (msgEl) {
     if (hasDeterminate) {
       msgEl.textContent = state.shaderStats.compatibility ? t('Translating shaders in compatibility mode')
-        : done >= total ? t('Finishing…') : t('Translating shaders')
+        : done >= total ? t('Finishingâ€¦') : t('Translating shaders')
     } else if (!state.process.message || /^preparing shaders$/i.test(state.process.message.trim()) || /^starting/i.test(state.process.message.trim())) {
-      msgEl.textContent = state.firstRunPending ? t('Scanning game shader archives…') : t('Scanning game shader archives (~1–2 min on first pass)…')
+      msgEl.textContent = state.firstRunPending ? t('Scanning game shader archivesâ€¦') : t('Scanning game shader archives (~1â€“2 min on first pass)â€¦')
     } else {
       msgEl.textContent = backendText(state.process.message)
     }
   }
 
-  if (pctEl) pctEl.textContent = pct != null ? `${pct}%` : '…'
+  if (pctEl) pctEl.textContent = pct != null ? `${pct}%` : 'â€¦'
   const eta = el('shader-eta')
   if (eta) {
     const elapsed = state.telemetry.startedAt ? Date.now() - state.telemetry.startedAt : 0
     eta.textContent = hasDeterminate && done > 0 && done < total && elapsed > 0
       ? t('About {0} left', formatDuration(Math.ceil(elapsed * (total - done) / done / 1000) * 1000))
-      : hasDeterminate && done >= total ? t('Finishing…') : t('Estimating…')
+      : hasDeterminate && done >= total ? t('Finishingâ€¦') : t('Estimatingâ€¦')
   }
   if (track && fill) {
     if (pct == null) track.removeAttribute('aria-valuenow')
@@ -114,10 +114,10 @@ function updateShaderDrawer(): void {
 
   if (cTrans) {
     cTrans.textContent =
-      done != null && total != null ? t('{0} / {1}', done.toLocaleString(getLanguage()), total.toLocaleString(getLanguage())) : done != null ? done.toLocaleString(getLanguage()) : '—'
+      done != null && total != null ? t('{0} / {1}', done.toLocaleString(getLanguage()), total.toLocaleString(getLanguage())) : done != null ? done.toLocaleString(getLanguage()) : 'â€”'
   }
-  if (cCached) cCached.textContent = state.shaderStats.cached != null ? state.shaderStats.cached.toLocaleString(getLanguage()) : '—'
-  if (cPipes) cPipes.textContent = state.shaderStats.pipelines != null ? state.shaderStats.pipelines.toLocaleString(getLanguage()) : '—'
+  if (cCached) cCached.textContent = state.shaderStats.cached != null ? state.shaderStats.cached.toLocaleString(getLanguage()) : 'â€”'
+  if (cPipes) cPipes.textContent = state.shaderStats.pipelines != null ? state.shaderStats.pipelines.toLocaleString(getLanguage()) : 'â€”'
   if (cElapsed) {
     cElapsed.textContent = state.telemetry.startedAt ? formatDuration(Date.now() - state.telemetry.startedAt) : '00:00'
   }
@@ -129,7 +129,7 @@ function isPlaying(): boolean {
 
 function playHeading(): [string, string] {
   if (isPlaying()) return [t('Playing'), t('Changes here apply the next time you start the game. Press F10 in game to change settings now.')]
-  if (showFirstRun()) return [t('Set up VODKA'), firstRunSubtitle()]
+  if (showFirstRun()) return [t('Set up LATIKOV'), firstRunSubtitle()]
   if (state.process?.active && state.process.kind === 'shaders') {
     return [t('Preparing shaders'), playWhenDone()
       ? t('The game starts when preparation finishes.')
@@ -140,7 +140,7 @@ function playHeading(): [string, string] {
   }
   const gpu = compactGpuName(state.hardware?.gpu)
   const vram = state.hardware?.vramBytes
-  return [shadersReady() ? t('Ready to play') : t('Play'), vram ? t('{0} · {1} video memory', gpu, formatBytes(vram)) : gpu]
+  return [shadersReady() ? t('Ready to play') : t('Play'), vram ? t('{0} Â· {1} video memory', gpu, formatBytes(vram)) : gpu]
 }
 
 function renderFactsBarInner(): string {
@@ -157,13 +157,13 @@ function renderFactsBarInner(): string {
   return [
     fact('game', gameProblem ? 'warn' : 'ok', t('Game folder'), `data-jump-settings="game" data-focus-path="gameDir" title="${esc(state.config.paths.gameDir)}"`),
     fact('runtimes', !checked ? 'hollow' : pending.length ? 'warn' : 'ok',
-      !checked ? t('Runtimes') : pending.length ? t('Runtimes · {0} pending', pending.length) : t('Runtimes verified'),
+      !checked ? t('Runtimes') : pending.length ? t('Runtimes Â· {0} pending', pending.length) : t('Runtimes verified'),
       'data-tab="Runtimes"'),
     fact('shaders', preparing ? 'live' : ready ? 'ok' : 'hollow',
-      preparing ? t('Shaders · Preparing') : ready ? t('Shaders ready') : t('Shaders · Not checked'),
+      preparing ? t('Shaders Â· Preparing') : ready ? t('Shaders ready') : t('Shaders Â· Not checked'),
       preparing || ready ? 'data-tab="Logs"' : 'popovertarget="launch-menu"'),
     fact('pc', problems ? 'warn' : state.setupChecks.length ? 'ok' : 'hollow',
-      state.setupChecks.length ? t('PC recommendations · {0}', problems) : t('Review PC recommendations'), 'data-tab="Setup"'),
+      state.setupChecks.length ? t('PC recommendations Â· {0}', problems) : t('Review PC recommendations'), 'data-tab="Setup"'),
   ].join('')
 }
 
@@ -190,7 +190,7 @@ function renderPresetRow(): { hint: string; control: string } {
       data-profile="${item.id}" title="${esc(item.description)}" aria-checked="${item === current}"
       tabindex="${item === entry ? 0 : -1}"${state.hardwarePending ? ' disabled' : ''}>${tx(item.label)}</button>`).join('')
   return {
-    hint: state.hardwarePending ? t('Detecting…') : current?.description ?? t('Custom mix'),
+    hint: state.hardwarePending ? t('Detectingâ€¦') : current?.description ?? t('Custom mix'),
     control: `<div class="segmented" role="radiogroup" aria-label="${tx('Preset')}">${buttons}</div>`,
   }
 }
@@ -212,7 +212,7 @@ function renderQuickGraphicsInner(): string {
   const generatorDisabled = getFieldDimState('frame_generator').disabled
   const preset = renderPresetRow()
   const pins = state.config.linux?.pins
-  const pinned = t('Pinned in Settings → Game & Launcher')
+  const pinned = t('Pinned in Settings â†’ Game & Launcher')
   const overrides = presetOverrides().length
     ? `<button type="button" class="link-btn" data-jump-settings="game" data-show-overrides>${tx('Launch overrides')}</button>` : ''
   const wantsXessFg = !generatorDisabled && gen === 'xess'
@@ -259,7 +259,7 @@ function renderPlay(): string {
     <div class="play-stack">
       <section id="crash-card" tabindex="-1" aria-labelledby="crash-title" hidden></section>
       ${setup ? renderFirstRunSetup() : ''}
-      <div class="update-banner" id="update-banner" role="region" aria-label="${tx('VODKA update')}" hidden></div>
+      <div class="update-banner" id="update-banner" role="region" aria-label="${tx('LATIKOV update')}" hidden></div>
       <div class="callout" id="shader-result" hidden>
         <p class="callout-text" id="shader-result-text" role="status"></p>
         <button type="button" class="btn sm ghost" data-action="dismiss-shader-result">${tx('Dismiss')}</button>
@@ -267,14 +267,14 @@ function renderPlay(): string {
       <div class="shader-drawer" id="shader-drawer" aria-label="${tx('Shader preparation')}" hidden>
         <div class="shader-drawer-top">
           <div class="shader-drawer-title">
-            <span class="shader-drawer-msg" id="shader-msg">${tx('Starting…')}</span>
+            <span class="shader-drawer-msg" id="shader-msg">${tx('Startingâ€¦')}</span>
           </div>
         </div>
         <p class="callout-text" id="shader-compile-limit" role="status" hidden></p>
         <dl class="shader-counters">
-          <div class="shader-counter"><dt id="shader-counter-label">${tx('Processed')}</dt><dd id="shader-c-translated">—</dd></div>
-          <div class="shader-counter"><dt>${tx('Cached')}</dt><dd id="shader-c-cached">—</dd></div>
-          <div class="shader-counter"><dt>${tx('Pipelines')}</dt><dd id="shader-c-pipelines">—</dd></div>
+          <div class="shader-counter"><dt id="shader-counter-label">${tx('Processed')}</dt><dd id="shader-c-translated">â€”</dd></div>
+          <div class="shader-counter"><dt>${tx('Cached')}</dt><dd id="shader-c-cached">â€”</dd></div>
+          <div class="shader-counter"><dt>${tx('Pipelines')}</dt><dd id="shader-c-pipelines">â€”</dd></div>
           <div class="shader-counter"><dt>${tx('Elapsed')}</dt><dd id="shader-c-elapsed">00:00</dd></div>
         </dl>
       </div>
@@ -312,3 +312,4 @@ export {
   updateQuickGraphics,
   updateShaderDrawer,
 }
+

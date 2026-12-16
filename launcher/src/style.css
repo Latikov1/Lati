@@ -1,6 +1,6 @@
-/* ============================================================================
- * LARP Launcher — Minimal Monochrome Design System
- * Swiss editorial typography · 1px hairlines · tabular numerals · zero clutter
+﻿/* ============================================================================
+ * LARP Launcher â€” Minimal Monochrome Design System
+ * Swiss editorial typography Â· 1px hairlines Â· tabular numerals Â· zero clutter
  * ============================================================================ */
 
 :root {
@@ -2633,10 +2633,10 @@ html[dir="rtl"] .link-btn[data-jump-settings="graphics"] > svg {
 .update-banner-track.indeterminate .update-banner-fill {
   position: absolute;
   width: 35%;
-  animation: vodka-update-slide 1.2s ease-in-out infinite;
+  animation: LATIKOV-update-slide 1.2s ease-in-out infinite;
 }
 
-@keyframes vodka-update-slide {
+@keyframes LATIKOV-update-slide {
   0% { inset-inline-start: -35%; }
   100% { inset-inline-start: 100%; }
 }
@@ -2858,3 +2858,4 @@ html[dir="rtl"] .link-btn[data-jump-settings="graphics"] > svg {
 .kb-sens-control .input.num {
   width: 108px;
 }
+

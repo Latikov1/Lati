@@ -1,4 +1,4 @@
-use std::process::Command;
+﻿use std::process::Command;
 pub fn command(path: impl AsRef<std::ffi::OsStr>) -> Command {
     let mut command = Command::new(path);
     #[cfg(windows)]
@@ -64,7 +64,7 @@ impl RunningChild {
     ) -> Result<Self> {
         use anyhow::Context;
         Ok(Self {
-            child: installation.spawn(cmd).context("Starting vodka.exe")?,
+            child: installation.spawn(cmd).context("Starting LATIKOV.exe")?,
         })
     }
     pub(crate) fn poll(&mut self, cancel: bool) -> Result<Option<std::process::ExitStatus>> {
@@ -90,3 +90,4 @@ impl LaunchContext {
         std::env::var_os("LARP_MOUSE_RAW_THREAD")
     }
 }
+

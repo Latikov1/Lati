@@ -1,4 +1,4 @@
-use crate::config::{Config, GAME_EXE};
+﻿use crate::config::{Config, GAME_EXE};
 use anyhow::{Context, Result, ensure};
 use std::{
     collections::BTreeMap,
@@ -55,7 +55,7 @@ impl Environment {
             .unwrap_or_else(|| home.join(default)))
     }
     pub(super) fn data(&self) -> Result<PathBuf> {
-        Ok(self.xdg("XDG_DATA_HOME", ".local/share")?.join("vodka"))
+        Ok(self.xdg("XDG_DATA_HOME", ".local/share")?.join("LATIKOV"))
     }
     pub(super) fn expand(&self, p: &Path) -> Result<PathBuf> {
         let p = if let Ok(rel) = p.strip_prefix("~") {
@@ -147,7 +147,7 @@ impl Environment {
             p.cache_dir = self
                 .path("LARP_LINUX_CACHE")
                 .or_else(|| self.path("LARP_CACHE_DIR"))
-                .unwrap_or(self.xdg("XDG_CACHE_HOME", ".cache")?.join("vodka"));
+                .unwrap_or(self.xdg("XDG_CACHE_HOME", ".cache")?.join("LATIKOV"));
         }
         p.data_dir = self.resolved(&p.data_dir)?;
         p.cache_dir = self.resolved(&p.cache_dir)?;
@@ -158,7 +158,7 @@ impl Environment {
 pub(crate) fn base_dir(launcher: &Path, _: impl FnOnce() -> Result<PathBuf>) -> Result<PathBuf> {
     let default = Environment::capture()
         .xdg("XDG_CONFIG_HOME", ".config")?
-        .join("vodka");
+        .join("LATIKOV");
     Ok(launcher
         .parent()
         .filter(|dir| crate::portable_directory(dir))
@@ -170,7 +170,7 @@ pub(crate) fn save_candidates() -> Vec<(PathBuf, String)> {
     [
         env.data().map(|d| d.join("data")),
         env.xdg("XDG_CONFIG_HOME", ".config")
-            .map(|d| d.join("app.skuza.vodka/data")),
+            .map(|d| d.join("app.LATIKOV.LATIKOV/data")),
         env.xdg("XDG_DATA_HOME", ".local/share")
             .map(|d| d.join("larp/data")),
     ]
@@ -240,7 +240,7 @@ impl Install {
             );
         }
         ensure!(
-            dev || root.join("vodka.exe").is_file(),
+            dev || root.join("LATIKOV.exe").is_file(),
             "Extract the complete Linux package beside the launcher"
         );
         let mut install = Self {
@@ -264,7 +264,7 @@ impl Install {
         ensure!(
             paths.next().is_none()
                 && install.core.canonicalize()? == install.core
-                && (dev || install.core == root.join("vodka.exe")),
+                && (dev || install.core == root.join("LATIKOV.exe")),
             "The runtime is outside this installation"
         );
         if !dev && pack.as_os_str().is_empty() && env.value("LARP_SHADER_REPLACE").is_none() {
@@ -358,7 +358,7 @@ pub(crate) fn check_path(key: &str, path: &Path) -> Result<()> {
             env.game(path)?;
         }
         "larpExe" => {
-            ensure!(!path.as_os_str().is_empty(), "Check the VODKA core in Settings → Folders.");
+            ensure!(!path.as_os_str().is_empty(), "Check the LATIKOV core in Settings â†’ Folders.");
             super::validate_runtime(path)?;
         }
         "proton" | "wine" | "protonPrefix" | "winePrefix" | "fsr" => {
@@ -391,3 +391,4 @@ pub(crate) fn migrate_core(paths: &mut crate::config::Paths, _: Option<&Path>) -
     // Resolve for this session without rewriting settings at startup.
     false
 }
+

@@ -1,4 +1,4 @@
-use std::{
+﻿use std::{
     collections::BTreeMap,
     fs,
     path::{Path, PathBuf},
@@ -725,7 +725,7 @@ pub fn format_ini(b: &Bindings) -> String {
     out.push_str("# A-Z, 0-9, named keys (CapsLock, Shift, Ctrl, Alt, Mouse1..5, WheelUp/WheelDown, F1..F12,\n");
     out.push_str("# Num0..Num9, Arrows), or Windows virtual key codes such as 0xA2.\n");
     out.push_str("# Live hotkeys: F5 = on-foot mode, F6 = cursor lock, F7 = first-person, F8 = auto-center, [/] = AimSensitivity\n");
-    out.push_str("# Enabled = 0 disables VODKA's mouse and keyboard input.\n");
+    out.push_str("# Enabled = 0 disables LATIKOV's mouse and keyboard input.\n");
     out.push_str(&format!("Enabled = {}\n", u8::from(b.enabled)));
     out.push_str(&format!("Sensitivity = {}\n", b.sensitivity));
     out.push_str(&format!("NativeAim = {}\n", u8::from(b.native_aim)));
@@ -979,7 +979,7 @@ mod tests {
 
     #[test]
     fn enabled_off_survives_load_save_and_reset() {
-        // TrueKeys / input-mod users turn VODKA's mouse and keyboard off by
+        // TrueKeys / input-mod users turn LATIKOV's mouse and keyboard off by
         // hand; saving from the Keybinds tab must not turn it back on.
         let dir = tempfile::tempdir().unwrap();
         let path = dir.path().join("bindings.ini");
@@ -1435,3 +1435,4 @@ mod tests {
         assert_eq!(fs::read_to_string(&path).unwrap(), "A = K\n");
     }
 }
+

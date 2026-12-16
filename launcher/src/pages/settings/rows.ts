@@ -1,4 +1,4 @@
-import { renderPins } from '../../runner-settings'
+﻿import { renderPins } from '../../runner-settings'
 import {
   advancedEngineFields, advancedGroup, advancedGroups, advancedOverrideFields,
   gameTabLaunchFields, gameTabPathKeys, icons,
@@ -98,7 +98,7 @@ function gameRows(): string {
     <div class="flat-rows">
       <div class="setting-row" data-row-key="version">
         <div class="setting-info">
-          <span class="setting-label">${tx('VODKA version')}</span>
+          <span class="setting-label">${tx('LATIKOV version')}</span>
         </div>
         <div class="setting-control-cell">
           ${state.boot?.platform?.updateMode === 'manual'
@@ -176,3 +176,4 @@ export function renderSection(section: Section, filtering: boolean): string {
       return fields(section.keys)
   }
 }
+

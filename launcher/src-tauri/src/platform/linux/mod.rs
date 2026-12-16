@@ -1,4 +1,4 @@
-pub(crate) mod lease;
+﻿pub(crate) mod lease;
 pub(crate) mod instance;
 pub(crate) mod shortcut;
 mod desktop;
@@ -32,7 +32,7 @@ pub(crate) fn host_facts(
     mut f: super::Capabilities,
 ) -> super::Capabilities {
     f.update_mode = "manual";
-    f.archive = "vodka-linux-x86_64.tar.gz";
+    f.archive = "LATIKOV-linux-x86_64.tar.gz";
     f.profile = false;
     f.agility = false;
     f.actions = vec![
@@ -86,3 +86,4 @@ pub(crate) fn host_facts(
 pub(crate) fn dry_check(c: Config) -> anyhow::Result<String> {
     crate::process::dry_check(c)
 }
+

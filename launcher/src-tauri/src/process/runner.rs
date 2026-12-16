@@ -1,8 +1,8 @@
-use super::*;
+﻿use super::*;
 
 /// Warns in Logs before Play / Prepare Shaders when foreign
 /// files (such as Victory/ReVictory or LarpCity shader packs) are mixed into
-/// VODKA's `shader-replace/` folder.
+/// LATIKOV's `shader-replace/` folder.
 pub(super) fn warn_foreign_shaders(config: &Config, root: &Path, output: &mut Output) {
     let Some(dir) = crate::pcsetup::resolve_shader_replace_dir(config, root) else {
         return;
@@ -17,7 +17,7 @@ pub(super) fn warn_foreign_shaders(config: &Config, root: &Path, output: &mut Ou
         ""
     };
     output.note(format!(
-        "Warning: found {} foreign file(s) in shader-replace{marker} — foreign shader packs can cause missing pipelines or a black 3D world. Open System → Remove foreign shaders to clean it.",
+        "Warning: found {} foreign file(s) in shader-replace{marker} â€” foreign shader packs can cause missing pipelines or a black 3D world. Open System â†’ Remove foreign shaders to clean it.",
         audit.foreign_files.len(),
     ));
 }
@@ -146,7 +146,7 @@ impl Runner {
         output.message(format!("Starting {}", kind.label()));
         thread::spawn(move || {
             output.note(format!(
-                "{} • {}",
+                "{} â€¢ {}",
                 kind.label(),
                 config.paths.larp_exe.display()
             ));
@@ -297,7 +297,7 @@ impl Runner {
             && report.exit.code() == Some(2)
             && !self.active.lock().unwrap().cancelled
         {
-            output.message("Applying NVIDIA shader profile (UAC prompt)…");
+            output.message("Applying NVIDIA shader profile (UAC prompt)â€¦");
             if run_nvprofile_elevated(&config.paths.larp_exe, root) {
                 let recheck = planned(ctx, config, root, kind, false)?;
                 return self.execute(recheck, output, false);
@@ -330,7 +330,7 @@ impl Runner {
         if fallback {
             ensure!(
                 mode != "balanced",
-                "Balanced requires a newer VODKA core. Update or choose Fast or Full."
+                "Balanced requires a newer LATIKOV core. Update or choose Fast or Full."
             );
         }
         Ok(fallback)
@@ -511,3 +511,4 @@ fn terminal_event_precedes_release_even_after_stop() {
         assert_eq!(events[0]["message"], "finished");
     }
 }
+

@@ -1,4 +1,4 @@
-import type { Definition, LaunchOptions, PathCheckState, Paths, ProcessKind, SettingsTab } from './types'
+﻿import type { Definition, LaunchOptions, PathCheckState, Paths, ProcessKind, SettingsTab } from './types'
 
 const requiredPaths: Record<ProcessKind, (keyof Paths)[]> = {
   play: ['gameDir', 'larpExe', 'dataDir', 'cacheDir'],
@@ -29,10 +29,10 @@ export const pathFields: PathFieldMeta[] = [
   },
   {
     key: 'larpExe',
-    label: 'VODKA core',
-    shortLabel: 'VODKA core',
+    label: 'LATIKOV core',
+    shortLabel: 'LATIKOV core',
     ext: 'exe',
-    help: 'Path to the VODKA core',
+    help: 'Path to the LATIKOV core',
   },
   {
     key: 'dataDir',
@@ -185,18 +185,18 @@ export const launchFields: LaunchFieldMeta[] = [
     choices: [
       ['auto', 'System Default'],
       ['en-US', 'English'],
-      ['fr-FR', 'Français'],
+      ['fr-FR', 'FranÃ§ais'],
       ['de-DE', 'Deutsch'],
       ['it-IT', 'Italiano'],
-      ['es-ES', 'Español (España)'],
-      ['es-MX', 'Español (Latinoamérica)'],
-      ['pt-BR', 'Português (Brasil)'],
-      ['pt-PT', 'Português (Portugal)'],
-      ['ru-RU', 'Русский'],
+      ['es-ES', 'EspaÃ±ol (EspaÃ±a)'],
+      ['es-MX', 'EspaÃ±ol (LatinoamÃ©rica)'],
+      ['pt-BR', 'PortuguÃªs (Brasil)'],
+      ['pt-PT', 'PortuguÃªs (Portugal)'],
+      ['ru-RU', 'Ð ÑƒÑÑÐºÐ¸Ð¹'],
       ['pl-PL', 'Polski'],
-      ['ko-KR', '한국어'],
-      ['zh-CN', '简体中文'],
-      ['zh-TW', '繁體中文'],
+      ['ko-KR', 'í•œêµ­ì–´'],
+      ['zh-CN', 'ç®€ä½“ä¸­æ–‡'],
+      ['zh-TW', 'ç¹é«”ä¸­æ–‡'],
     ],
   },
   {
@@ -269,12 +269,12 @@ export const launchFields: LaunchFieldMeta[] = [
     control: 'select',
     choices: [
       ['off', 'Off (Stock FP16)'],
-      ['auto-precision', 'Auto · Precision (INT8)'],
-      ['auto-performance', 'Auto · Performance (INT8 2:4)'],
-      ['m-int8', 'Preset M · Precision (INT8)'],
-      ['m-perf', 'Preset M · Performance (INT8 2:4)'],
-      ['l-int8', 'Preset L · Precision (INT8)'],
-      ['l-perf', 'Preset L · Performance (INT8 2:4)'],
+      ['auto-precision', 'Auto Â· Precision (INT8)'],
+      ['auto-performance', 'Auto Â· Performance (INT8 2:4)'],
+      ['m-int8', 'Preset M Â· Precision (INT8)'],
+      ['m-perf', 'Preset M Â· Performance (INT8 2:4)'],
+      ['l-int8', 'Preset L Â· Precision (INT8)'],
+      ['l-perf', 'Preset L Â· Performance (INT8 2:4)'],
     ],
   },
   {
@@ -457,7 +457,7 @@ export const keybindGroups: KeybindGroupMeta[] = [
     title: 'Minigame Right-Stick Controls',
     collapsible: true,
     actions: [
-      { key: 'RightStickMouse', label: 'Hold for Mouse Right-Stick', pad: '360° RS', description: 'Hold Alt to steer the 360° Right Stick with mouse during hotwiring, lockpicking, or fishing (auto-activates in detected minigames).' },
+      { key: 'RightStickMouse', label: 'Hold for Mouse Right-Stick', pad: '360Â° RS', description: 'Hold Alt to steer the 360Â° Right Stick with mouse during hotwiring, lockpicking, or fishing (auto-activates in detected minigames).' },
       { key: 'LookUp', label: 'Right Stick Up', pad: 'RS Up', description: 'Keyboard Right Stick up fallback (I by default).' },
       { key: 'LookDown', label: 'Right Stick Down', pad: 'RS Down', description: 'Keyboard Right Stick down fallback (K by default).' },
       { key: 'LookLeft', label: 'Right Stick Left', pad: 'RS Left', description: 'Keyboard Right Stick left fallback (J by default).' },
@@ -574,7 +574,7 @@ export const friendlyDescriptions: Record<string, string> = {
   frame_generator: 'DLSS needs an RTX card. FSR works on most GPUs.',
   reflex: 'Reduces the delay between input and what you see.',
   frame_warp: 'Experimental. Adjusts the camera just before display without moving the HUD. Requires an NVIDIA RTX GPU, nvngx_latewarp.dll (install via Get Runtimes under System) and an active upscaler. Works without Frame Generation or with DLSS Frame Generation. FSR and XeSS Frame Generation are unsupported. Off by default.',
-  frame_warp_reach: 'Limits how far Frame Warp can rotate each frame. The default of 1.9° matches the NGX single-pass gather kernel. Higher values may cause artifacts at the edges of the screen.',
+  frame_warp_reach: 'Limits how far Frame Warp can rotate each frame. The default of 1.9Â° matches the NGX single-pass gather kernel. Higher values may cause artifacts at the edges of the screen.',
   texture_detail: 'Lower this if you run out of video memory.',
   motion_blur: '',
   depth_of_field: 'Blurs objects outside the focus area.',
@@ -654,9 +654,9 @@ export const segmentedTitleControls: Record<string, SegmentedOption[]> = {
   ],
   frame_generation: [
     { value: 'default', label: 'Off', matches: ['default', 'off'] },
-    { value: '2x', label: '2×' },
-    { value: '3x', label: '3×' },
-    { value: '4x', label: '4×' },
+    { value: '2x', label: '2Ã—' },
+    { value: '3x', label: '3Ã—' },
+    { value: '4x', label: '4Ã—' },
   ],
   frame_generator: [
     { value: 'default', label: 'Auto' },
@@ -672,8 +672,8 @@ export const segmentedTitleControls: Record<string, SegmentedOption[]> = {
   ],
   texture_detail: [
     { value: 'default', label: 'Full', matches: ['default', 'full'] },
-    { value: '1 level down', label: '−1 Level' },
-    { value: '2 levels down', label: '−2 Levels' },
+    { value: '1 level down', label: 'âˆ’1 Level' },
+    { value: '2 levels down', label: 'âˆ’2 Levels' },
   ],
   taa: [
     { value: 'default', label: 'Auto' },
@@ -809,7 +809,7 @@ export function renderDimensions(profile: string, resolution: string, mode: stri
   const unit = backend === 'dlss' && scale === 1 ? 1 : 16
   return output.split('x').map(Number).map(side =>
     Math.max(1, Math.min(Math.floor(side / unit), Math.round(side * Math.fround(scale) / unit))) * unit
-  ).join('×')
+  ).join('Ã—')
 }
 
 // Use the backend's discrete choices. Population steps are intentionally uneven.
@@ -829,7 +829,7 @@ export function fovSlider(
   choices: string[],
   value: string,
   defaultLabel: string,
-  format = (choice: string) => `${choice}°`,
+  format = (choice: string) => `${choice}Â°`,
 ) {
   const index = choices.indexOf(value) + 1
   const max = choices.length
@@ -843,3 +843,4 @@ export function fovSlider(
 export function fovSetting(choices: string[], position: number): string {
   return choices[position - 1] ?? 'default'
 }
+

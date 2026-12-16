@@ -1,4 +1,4 @@
-import { invoke } from '@tauri-apps/api/core'
+﻿import { invoke } from '@tauri-apps/api/core'
 import { open } from '@tauri-apps/plugin-dialog'
 import { checkSetup, importLauncherSettings, installCompiler } from './api/platform'
 import { backendText } from './backend-text'
@@ -145,7 +145,7 @@ export async function runRunnerAction(action: string): Promise<void> {
     if (!await confirmAction(t('Microsoft shader compiler'), `<p>${tx('Review the Microsoft Windows SDK license before continuing.')}</p>
       <button type="button" class="link-btn" data-link="sdk-license">${tx('Read the Windows SDK license')}</button>
       <p role="alert"></p>
-      <p>${tx('Download the compiler from Microsoft, verify both checksums and install it beside the VODKA core?')}</p>`, t('Download and install'))) return
+      <p>${tx('Download the compiler from Microsoft, verify both checksums and install it beside the LATIKOV core?')}</p>`, t('Download and install'))) return
   } else if (action !== 'check' || !facts.actions.includes('checkSetup')) return
   if (runnerBlocked()) return
   state.setupBusy = compiler ? 'runner-compiler' : 'runner-check'
@@ -236,3 +236,4 @@ export async function resolvePendingImport(app: HTMLElement): Promise<void> {
     await new Promise<void>(resolve => { review.onclick = () => resolve() })
   }
 }
+

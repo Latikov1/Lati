@@ -1,4 +1,4 @@
-//! Keep the runtime and session exclusive while the host supervises a child.
+﻿//! Keep the runtime and session exclusive while the host supervises a child.
 //! Adapters extend the kernel locks across a launcher crash.
 use anyhow::{Context, Result, bail};
 use std::{
@@ -14,8 +14,8 @@ mod tests;
 use super::Held;
 use crate::platform::lease as platform;
 
-const BUSY: &str = "This VODKA installation is already in use. Close the other game or wait for the update to finish.";
-pub(super) const LOCK: &str = ".vodka-install.lock";
+const BUSY: &str = "This LATIKOV installation is already in use. Close the other game or wait for the update to finish.";
+pub(super) const LOCK: &str = ".LATIKOV-install.lock";
 
 // NFS emulates exclusive flock with a write lock. Even existing files must
 // first be opened read-write. Local filesystems may allow read-only locks.
@@ -47,7 +47,7 @@ fn acquire(path: &Path) -> Result<Held> {
     match file.try_lock() {
         Ok(()) => Ok(Held::new(file)),
         Err(TryLockError::WouldBlock) => bail!(BUSY),
-        Err(TryLockError::Error(error)) => Err(error).context("Cannot lock the VODKA installation. Network shares may require write access to the lock file."),
+        Err(TryLockError::Error(error)) => Err(error).context("Cannot lock the LATIKOV installation. Network shares may require write access to the lock file."),
     }
 }
 
@@ -108,3 +108,4 @@ impl Installation {
         }
     }
 }
+

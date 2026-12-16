@@ -1,4 +1,4 @@
-//! Manage the core's two native search locations and VISE's independent loader.
+﻿//! Manage the core's two native search locations and VISE's independent loader.
 //! Only rename files discovered in a fresh scan. Never load a mod into the launcher.
 
 use std::{
@@ -89,7 +89,7 @@ fn safe_name(name: &str) -> bool {
             stem.strip_prefix(prefix).is_some_and(|rest| {
                 matches!(
                     rest,
-                    "1" | "2" | "3" | "4" | "5" | "6" | "7" | "8" | "9" | "¹" | "²" | "³"
+                    "1" | "2" | "3" | "4" | "5" | "6" | "7" | "8" | "9" | "Â¹" | "Â²" | "Â³"
                 )
             })
         })
@@ -153,7 +153,7 @@ fn check_dir(dir: &Path) -> Result<bool> {
 
 fn runner(config: &Config) -> Result<&Path> {
     let exe = &config.paths.larp_exe;
-    let dir = exe.parent().context("Choose the VODKA core in Settings → Folders first.")?;
+    let dir = exe.parent().context("Choose the LATIKOV core in Settings â†’ Folders first.")?;
     ensure!(
         check_dir(dir)?
             && exe
@@ -867,7 +867,7 @@ mod tests {
             let temp = tempfile::tempdir().unwrap();
             let root = temp.path().join("runner");
             let mut config = Config::default();
-            config.paths.larp_exe = root.join("vodka.exe");
+            config.paths.larp_exe = root.join("LATIKOV.exe");
             config.paths.mods_dir = temp.path().join("user mods");
             config.paths.game_dir = temp.path().join("game");
             for dir in [&root, &config.paths.mods_dir, &config.paths.game_dir] {
@@ -1233,3 +1233,4 @@ mod tests {
         Ok(())
     }
 }
+
