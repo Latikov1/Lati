@@ -1,4 +1,4 @@
-﻿import { createDesktopShortcut, removeDesktopShortcut, type CreateShortcutResult, type RemoveShortcutResult } from '../api/launcherShell'
+import { createDesktopShortcut, removeDesktopShortcut, type CreateShortcutResult, type RemoveShortcutResult } from '../api/launcherShell'
 import { flashSaved, setNotice } from '../feedback'
 import { t } from '../i18n'
 import { saveConfig } from '../persistence'
@@ -62,8 +62,8 @@ export async function setWindowPreference(input: HTMLInputElement, value = input
 
 function shortcutMessage(result: CreateShortcutResult | RemoveShortcutResult): string {
   switch (result) {
-    case 'created': return t('Shortcut "LATIKOV" created on the desktop')
-    case 'updated': return t('Shortcut "LATIKOV" updated on the desktop')
+    case 'created': return t('Shortcut "VODKA" created on the desktop')
+    case 'updated': return t('Shortcut "VODKA" updated on the desktop')
     case 'removed': return t('Desktop shortcut removed')
     case 'absent': return t('No quick-play shortcut found')
   }
@@ -98,4 +98,3 @@ export async function editShortcut(action: string, flush: () => Promise<void>): 
     if (document.activeElement === document.body) el('shortcut-' + action)?.focus({ preventScroll: true })
   }
 }
-

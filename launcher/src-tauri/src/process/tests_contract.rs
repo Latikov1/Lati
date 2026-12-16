@@ -1,17 +1,17 @@
-﻿use super::*;
+use super::*;
 use crate::tests_contract::isolated;
 use serde_json::{json, to_value};
 use std::collections::BTreeMap;
 
 fn fixture(root: &Path) -> Config {
-    let game = root.join("game $ é›ª");
+    let game = root.join("game $ 雪");
     fs::create_dir_all(&game).unwrap();
     fs::create_dir_all(root.join("shader-replace")).unwrap();
     fs::write(game.join(GAME_EXE), "").unwrap();
-    fs::write(root.join("LATIKOV.exe"), "").unwrap();
+    fs::write(root.join("vodka.exe"), "").unwrap();
     Config {
         paths: config::Paths {
-            larp_exe: root.join("LATIKOV.exe"),
+            larp_exe: root.join("vodka.exe"),
             game_dir: game,
             cache_dir: root.join("warm cache"),
             data_dir: root.join("profile"),
@@ -42,7 +42,7 @@ fn basic() -> Env {
         ("NO_COLOR", "1"),
         ("LARP_CACHE_DIR", "@/warm cache"),
         ("LARP_DATA_DIR", "@/profile"),
-        ("LARP_GAME_DIR", "@/game $ é›ª"),
+        ("LARP_GAME_DIR", "@/game $ 雪"),
         ("LARP_SHADER_REPLACE", "@/shader-replace"),
     ])
 }
@@ -64,7 +64,7 @@ fn play() -> Env {
     env.extend([
         ("LARP_DS_TRIGGER_STRENGTH", "strong"),
         ("LARP_LAZY_PIPELINES", "0"),
-        ("LARP_MNK_BINDINGS", "@/game $ é›ª/bindings.ini"),
+        ("LARP_MNK_BINDINGS", "@/game $ 雪/bindings.ini"),
         ("LARP_OVERLAY_THEME", "ember"),
         ("LARP_PERF_OVERLAY", "0"),
     ]);
@@ -72,7 +72,7 @@ fn play() -> Env {
 }
 
 fn assert_command(child: &Command, root: &Path, args: &[&str], env: Env) {
-    assert_eq!(child.get_program(), root.join("LATIKOV.exe").as_os_str());
+    assert_eq!(child.get_program(), root.join("vodka.exe").as_os_str());
     assert_eq!(child.get_current_dir(), Some(root));
     assert_eq!(
         child
@@ -113,7 +113,7 @@ fn default_play_command() {
         root,
         &[
             "run",
-            "@/game $ é›ª/game_scarlett_master.exe",
+            "@/game $ 雪/game_scarlett_master.exe",
             "--execute",
             "--console",
             "series-s",
@@ -191,24 +191,24 @@ fn configured_play_and_balanced_have_distinct_environment_contracts() {
     expected.extend([
         ("LARP_D3D12_DRED", "1"),
         ("LARP_DLSS_INT8", "m-int8"),
-        ("LARP_DLSS_INT8_DIR", "@/game $ é›ª/bin/dlss-int8"),
+        ("LARP_DLSS_INT8_DIR", "@/game $ 雪/bin/dlss-int8"),
         ("LARP_DS_SDL", "1"),
         ("LARP_DUALSENSE", "auto"),
-        ("LARP_FSR_PATH", "@/game $ é›ª/bin/fsr"),
-        ("LARP_MFG_UNLOCKER", "@/game $ é›ª/bin/mfg/MFGUnlocker.dll"),
+        ("LARP_FSR_PATH", "@/game $ 雪/bin/fsr"),
+        ("LARP_MFG_UNLOCKER", "@/game $ 雪/bin/mfg/MFGUnlocker.dll"),
         ("LARP_MIP_BIAS", "-0.5"),
         ("LARP_NO_MODS", "1"),
         ("LARP_RESOLUTION", "2560x1440"),
-        ("LARP_STREAMLINE_DIR", "@/game $ é›ª/bin/streamline"),
+        ("LARP_STREAMLINE_DIR", "@/game $ 雪/bin/streamline"),
         ("LARP_ULTRAWIDE", "1"),
-        ("LARP_XESS_PATH", "@/game $ é›ª/bin/xess"),
+        ("LARP_XESS_PATH", "@/game $ 雪/bin/xess"),
     ]);
     assert_command(
         &action(&config, root, Kind::Shaders, false),
         root,
         &[
             "prepare-shaders",
-            "@/game $ é›ª",
+            "@/game $ 雪",
             "--prepare-mode",
             "balanced",
         ],
@@ -243,7 +243,7 @@ fn configured_play_and_balanced_have_distinct_environment_contracts() {
         root,
         &[
             "run",
-            "@/game $ é›ª/game_scarlett_master.exe",
+            "@/game $ 雪/game_scarlett_master.exe",
             "--execute",
             "--console",
             "series-x",
@@ -267,16 +267,16 @@ fn prepare_and_legacy_translate_argv_and_environment() {
         (
             "full",
             false,
-            &["prepare-shaders", "@/game $ é›ª", "--pipelines"][..],
+            &["prepare-shaders", "@/game $ 雪", "--pipelines"][..],
             basic(),
         ),
-        ("fast", false, &["prepare-shaders", "@/game $ é›ª"], basic()),
+        ("fast", false, &["prepare-shaders", "@/game $ 雪"], basic()),
         (
             "balanced",
             false,
             &[
                 "prepare-shaders",
-                "@/game $ é›ª",
+                "@/game $ 雪",
                 "--prepare-mode",
                 "balanced",
             ],
@@ -285,10 +285,10 @@ fn prepare_and_legacy_translate_argv_and_environment() {
         (
             "full",
             true,
-            &["translate", "@/game $ é›ª", "--pipelines"],
+            &["translate", "@/game $ 雪", "--pipelines"],
             basic(),
         ),
-        ("fast", true, &["translate", "@/game $ é›ª"], basic()),
+        ("fast", true, &["translate", "@/game $ 雪"], basic()),
     ] {
         config.launch.prepare_mode = mode.into();
         assert_command(
@@ -307,7 +307,7 @@ fn prepare_and_legacy_translate_argv_and_environment() {
         root,
         &[
             "prepare-shaders",
-            "@/game $ é›ª",
+            "@/game $ 雪",
             "--prepare-mode",
             "balanced",
         ],
@@ -372,7 +372,7 @@ fn only_an_unsupported_failed_preparation_can_fall_back_and_never_balanced() {
         decide(Kind::Shaders, "balanced", 1, unsupported)
             .unwrap_err()
             .to_string(),
-        "Balanced requires a newer LATIKOV core. Update or choose Fast or Full."
+        "Balanced requires a newer VODKA core. Update or choose Fast or Full."
     );
     runner.active.lock().unwrap().cancelled = true;
     for mode in ["fast", "full", "balanced"] {
@@ -606,4 +606,3 @@ fn process_status_and_batched_log_payloads() {
         ])
     );
 }
-

@@ -1,4 +1,4 @@
-﻿use crate::config::{Config, GAME_EXE, Paths};
+use crate::config::{Config, GAME_EXE, Paths};
 use std::{
     env,
     path::{Path, PathBuf},
@@ -43,8 +43,8 @@ pub fn initial(base: &Path) -> Config {
         .filter(|dir| !dir.as_os_str().is_empty())
         .flat_map(|dir| {
             [
-                dir.join("LATIKOV.exe"),
-                dir.join("bin").join("LATIKOV.exe"),
+                dir.join("vodka.exe"),
+                dir.join("bin").join("vodka.exe"),
                 dir.join("larp.exe"),
                 dir.join("bin").join("larp.exe"),
             ]
@@ -119,7 +119,7 @@ pub(crate) fn base_dir(
     fallback: impl FnOnce() -> anyhow::Result<PathBuf>,
 ) -> anyhow::Result<PathBuf> {
     use crate::{portable_directory, use_legacy_directory};
-    let legacy = Path::new("F:/UserData/latikov-launcher");
+    let legacy = Path::new("F:/UserData/larp-launcher");
     let portable = launcher.parent().map(Path::to_owned)
         .filter(|dir| portable_directory(dir));
     let base = if let Some(dir) = portable {
@@ -142,4 +142,3 @@ pub(crate) fn shader_dir(root: &Path) -> Option<PathBuf> {
 pub(crate) use crate::config::validate_path as check_path;
 
 pub(crate) use crate::config::migrate_core_exe as migrate_core;
-

@@ -1,4 +1,4 @@
-﻿//! Compile-time host boundary. Keep IPC and title policy in shared code.
+//! Compile-time host boundary. Keep IPC and title policy in shared code.
 #[cfg(windows)]
 mod windows;
 #[cfg(windows)]
@@ -62,7 +62,7 @@ pub(crate) fn capabilities(base: &Path, c: &Config) -> Capabilities {
     let root = c.paths.larp_exe.parent().map(Path::to_owned);
     let facts = Capabilities {
         update_mode: "automatic",
-        archive: "LATIKOV-win64.zip",
+        archive: "vodka-win64.zip",
         profile: true,
         agility: true,
         shortcut: true,
@@ -135,4 +135,3 @@ pub(crate) fn import_launcher_settings(state: State<'_, Launcher>, import: bool)
     }
     reply(accept(&state.base, import))
 }
-

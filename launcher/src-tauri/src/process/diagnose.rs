@@ -1,4 +1,4 @@
-﻿use super::*;
+use super::*;
 
 /// The loader appends one timestamped record per panic or fault. A stack alone
 /// can exceed 24 lines, and the previous run can be just seconds old.
@@ -85,7 +85,7 @@ pub(super) fn diagnose_exit(
     (message, startup, crash)
 }
 
-/// LATIKOV stopped on an internal error of its own (a Rust panic). Those also
+/// VODKA stopped on an internal error of its own (a Rust panic). Those also
 /// end with 0xC0000409 (a panic on a thread that cannot unwind) or exit code
 /// 101, which must not be reported as a VRAM, pagefile or GPU problem.
 pub(super) fn diagnose_panic(kind: Kind, code: Option<i32>, panic: &str) -> String {
@@ -94,10 +94,10 @@ pub(super) fn diagnose_panic(kind: Kind, code: Option<i32>, panic: &str) -> Stri
         .unwrap_or_default();
     let mut at: String = panic.chars().take(160).collect();
     if at.len() < panic.len() {
-        at.push('â€¦');
+        at.push('…');
     }
     format!(
-        "{} stopped on an internal LATIKOV error{code}: {at}. Update LATIKOV to the latest version; if it still happens, report it on GitHub with your logs (Logs â†’ Open Logs Folder).",
+        "{} stopped on an internal VODKA error{code}: {at}. Update VODKA to the latest version; if it still happens, report it on GitHub with your logs (Logs → Open Logs Folder).",
         kind.label()
     )
 }
@@ -199,7 +199,7 @@ pub(super) fn diagnose_run(
         && let Some(import) = loader_failure_header(crash_tail).and_then(trapped_import)
     {
         return format!(
-            "LATIKOV could not resolve the import {import} (0xC0000409). See launcher.log for details."
+            "VODKA could not resolve the import {import} (0xC0000409). See launcher.log for details."
         );
     }
     // d3d12x::host_gpu_failed exits with DEVICE_REMOVED even when the
@@ -265,7 +265,7 @@ pub(super) fn diagnose_run(
                 .map(|(name, offset)| format!(" at {name}+0x{offset:x}"))
                 .unwrap_or_default();
             format!(
-                "{} stopped on an illegal instruction (0xC000001D){location}. Include your CPU model and launcher.log in the report (Logs â†’ Open Logs Folder).",
+                "{} stopped on an illegal instruction (0xC000001D){location}. Include your CPU model and launcher.log in the report (Logs → Open Logs Folder).",
                 kind.label()
             )
         }
@@ -281,7 +281,7 @@ pub(super) fn diagnose_run(
         }
         0xC000_0005 => {
             if matches!(game_offset, Some(0x2215c35 | 0x23cf683)) {
-                "30-Second Hang Watchdog (0xC0000005): A game frame or shader/pipeline compile stalled for over 30s. Click Play again â€” compiled shaders are already saved. If it happens mid-game, close heavy background apps and check crashes.log.".into()
+                "30-Second Hang Watchdog (0xC0000005): A game frame or shader/pipeline compile stalled for over 30s. Click Play again — compiled shaders are already saved. If it happens mid-game, close heavy background apps and check crashes.log.".into()
             } else if module == "amdxc64.dll" {
                 "Crash (0xC0000005 in AMD shader compiler): Update your AMD Radeon driver, try Series S, and share launcher.log if the crash repeats.".into()
             } else if matches!(module, "nvwgf2umx.dll" | "sl.interposer.dll") || module.contains("mfgunlocker") {
@@ -306,7 +306,7 @@ pub(super) fn diagnose_run(
             if let Some((primary, _)) = primary_exception(hex, &lower) {
                 return diagnose_run(kind, Some(primary as i32), panic, crash_tail);
             }
-            format!("{} stopped unexpectedly (0xC0000409). This code alone does not identify the cause. Check launcher.log for the last error (Logs â†’ Open Logs Folder).", kind.label())
+            format!("{} stopped unexpectedly (0xC0000409). This code alone does not identify the cause. Check launcher.log for the last error (Logs → Open Logs Folder).", kind.label())
         }
         0x8000_0003 => {
             if game_offset == Some(0x3e42541) {
@@ -318,7 +318,7 @@ pub(super) fn diagnose_run(
             } else if matches!(game_offset, Some(0x1ce6e13 | 0x29defb1)) {
                 "Game Assertion (0x80000003): Corrupted or truncated .rpf archive in your game folder. Re-copy your game files.".into()
             } else if matches!(game_offset, Some(0x2215c35 | 0x23cf683)) {
-                "30-Second Hang Watchdog (0x80000003): First-time shader/pipeline compile took over 30s. Simply click Play again â€” compiled shaders are already saved!".into()
+                "30-Second Hang Watchdog (0x80000003): First-time shader/pipeline compile took over 30s. Simply click Play again — compiled shaders are already saved!".into()
             } else {
                 "Game Assertion / Breakpoint (0x80000003): Check data\\7952987A\\crashes.log for the +0x offset, or verify your game files.".into()
             }
@@ -332,7 +332,7 @@ pub(super) fn diagnose_run(
 }
 
 /// An unhandled C++ exception (0xE06D7363): thrown by the game or by a graphics
-/// component (driver, Streamline, frame generation). LATIKOV's crash line names
+/// component (driver, Streamline, frame generation). VODKA's crash line names
 /// what was thrown; it is shown, with a hint for the causes it points to.
 pub(super) fn diagnose_cpp_exception(kind: Kind, crash_tail: &str) -> String {
     let lower = crash_tail.to_ascii_lowercase();
@@ -435,7 +435,7 @@ mod primary_tests {
         // Only a fail-fast exit defers to an exception of another code.
         assert_eq!(primary_exception(0xc000_0005, &tail), None);
         assert_eq!(primary_exception(101, &tail), None);
-        let own = "unhandled exception 0xc0000409 at LATIKOV.exe+0x10";
+        let own = "unhandled exception 0xc0000409 at vodka.exe+0x10";
         assert_eq!(primary_exception(0xc000_0409, own), None);
         // First-chance and quoted headers are never the fault.
         for text in [
@@ -452,4 +452,3 @@ mod primary_tests {
         );
     }
 }
-

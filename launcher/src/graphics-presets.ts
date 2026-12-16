@@ -1,4 +1,4 @@
-﻿import { advancedEngineFields, graphicsTabFields, postfxFields, upscalingTabFields, worldFields } from './controls'
+import { advancedEngineFields, graphicsTabFields, postfxFields, upscalingTabFields, worldFields } from './controls'
 import { t } from './i18n'
 import { flushSettingWrites, saveConfig } from './persistence'
 import { formatChoiceLabel, isNvidiaGpu, settingValue } from './render'
@@ -49,11 +49,11 @@ function graphicsPresets() {
       profile.console === 'series-s' ? 'Series S' : 'Series X',
       ...(presetOverrides().length
         ? [upscalingPresetLabel(nvidia, profile.mode)]
-        : [t('{0} {1} + {0} FG 2Ã—', nvidia ? 'DLSS' : 'FSR', mode), ...(nvidia ? [t('Reflex and MFG-Unlocker on')] : [])]),
+        : [t('{0} {1} + {0} FG 2×', nvidia ? 'DLSS' : 'FSR', mode), ...(nvidia ? [t('Reflex and MFG-Unlocker on')] : [])]),
       t('Textures {0}', formatChoiceLabel(profile.texture)),
       t('Draw distance {0}', profile.draw), t('Crowds and traffic {0}', profile.density),
       t('Motion blur and depth of field {0}', formatChoiceLabel(profile.blur)),
-    ].join(' Â· ')
+    ].join(' · ')
     return { id: profile.id, label: profile.label, description, launch, settings }
   })
 }
@@ -65,7 +65,7 @@ function graphicsSnapshot(): string {
     .map(key => key in state.config.launch ? state.config.launch[key as keyof LaunchOptions] : settingValue(key)))
 }
 
-const snapshotKey = 'LATIKOV.graphicsPreset'
+const snapshotKey = 'vodka.graphicsPreset'
 let snapshot: string | null = null
 function matchesPreset({ launch, settings }: GraphicsPreset): boolean {
   if (state.hardwarePending) return false
@@ -109,9 +109,9 @@ function upscalingPresetLabel(nvidia: boolean, mode = 'quality'): string {
     if (nvidia) applied.push(t('Reflex and MFG-Unlocker on'))
     const excluded = overrides.map(([key, value]) =>
       t('{0}: {1}', t(state.definitions.get(key)?.label ?? key), formatChoiceLabel(value)))
-    return [...applied, t('Unchanged by preset Â· {0}', excluded.join(', '))].join(' Â· ')
+    return [...applied, t('Unchanged by preset · {0}', excluded.join(', '))].join(' · ')
   }
-  return nvidia ? t('DLSS Quality + DLSS FG 2Ã— + Reflex + MFG-Unlocker') : t('FSR Quality + FSR FG 2Ã—')
+  return nvidia ? t('DLSS Quality + DLSS FG 2× + Reflex + MFG-Unlocker') : t('FSR Quality + FSR FG 2×')
 }
 
 // The Settings shortcut changes only upscaling and frame generation.
@@ -123,4 +123,3 @@ function applyBestPreset(): void {
 }
 
 export { applyBestPreset, applyGraphicsPreset, applyPreset, graphicsPresets, matchesPreset, presetOverrides, upscalingPresetLabel }
-

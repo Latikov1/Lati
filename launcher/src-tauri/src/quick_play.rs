@@ -1,4 +1,4 @@
-﻿//! Quick play creates no webview unless the user asks for it or Play fails.
+//! Quick play creates no webview unless the user asks for it or Play fails.
 use serde_json::{Value, json};
 use tauri::{AppHandle, Listener, Manager, async_runtime};
 use tauri_plugin_dialog::{DialogExt, MessageDialogKind};
@@ -141,7 +141,7 @@ fn act(app: &AppHandle, action: Action) {
                     .keep_hidden_after_error();
                 if keep_hidden {
                     Some(format!(
-                        "LATIKOV could not open the launcher window. The game is still running.\n\n{error:#}"
+                        "VODKA could not open the launcher window. The game is still running.\n\n{error:#}"
                     ))
                 } else {
                     crate::startup_failure(app, error);
@@ -157,10 +157,10 @@ fn act(app: &AppHandle, action: Action) {
         }
         Action::Play => play_saved(app).err(),
         Action::Busy => {
-            Some("LATIKOV is already running or starting. Wait for it to finish.".to_owned())
+            Some("VODKA is already running or starting. Wait for it to finish.".to_owned())
         }
         Action::WrongInstallation => Some(
-            "Another LATIKOV installation is already open. Close it before using this shortcut."
+            "Another VODKA installation is already open. Close it before using this shortcut."
                 .into(),
         ),
         Action::None => None,
@@ -375,4 +375,3 @@ mod tests {
         }
     }
 }
-

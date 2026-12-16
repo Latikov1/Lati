@@ -1,4 +1,4 @@
-﻿//! Import a whole save tree on the destination volume. Only the final two
+//! Import a whole save tree on the destination volume. Only the final two
 //! renames touch active saves. A failed second rename rolls the first one back.
 
 use std::{
@@ -348,7 +348,7 @@ fn copy_tree(from: &Path, to: &Path) -> Result<u64> {
             if metadata.is_dir() {
                 ensure!(
                     Some(entry.file_name().as_os_str()) != staging_name,
-                    "Choose a save folder separate from the current LATIKOV saves."
+                    "Choose a save folder separate from the current VODKA saves."
                 );
                 pending.push((entry.path(), target));
             } else {
@@ -397,7 +397,7 @@ pub(crate) fn separate_source(source: &Path, data_dir: &Path) -> Result<PathBuf>
         || (parent == to
             && (from.starts_with(&resolved) || same_file::is_same_file(&from, &resolved)?))
     {
-        bail!("Choose a save folder separate from the current LATIKOV saves.");
+        bail!("Choose a save folder separate from the current VODKA saves.");
     }
     Ok(from)
 }
@@ -524,7 +524,7 @@ fn import(
     let backup = backup::install(&staged, &title, Reason::Import(name))?;
     let note = backup.as_ref().map_or_else(String::new, |b| {
         format!(
-            " Your previous LATIKOV saves were kept in {}.",
+            " Your previous VODKA saves were kept in {}.",
             b.path.display()
         )
     });
@@ -1020,4 +1020,3 @@ mod tests {
         assert_unchanged(&title);
     }
 }
-

@@ -1,4 +1,4 @@
-﻿use super::command;
+use super::command;
 use crate::process::Output;
 use std::{path::Path, process::Command};
 pub(crate) fn ps_single_quote(text: &str) -> String {
@@ -46,7 +46,7 @@ pub(crate) fn nvprofile_probe(gpu: Option<&str>, exe: &Path, root: &Path) -> Opt
 }
 
 /// Silently ensures the NVIDIA driver shader-heap profile is registered for
-/// `LATIKOV.exe` before launching Play; prompts UAC once only when exit code 2
+/// `vodka.exe` before launching Play; prompts UAC once only when exit code 2
 /// indicates the profile needs administrator privileges to be created/updated.
 pub(crate) fn ensure_nvprofile(exe: &Path, root: &Path, output: &mut Output) {
     let Some(mut probe) = nvprofile_probe(crate::hardware::detect().gpu.as_deref(), exe, root)
@@ -57,7 +57,7 @@ pub(crate) fn ensure_nvprofile(exe: &Path, root: &Path, output: &mut Output) {
         return;
     };
     if status.code() == Some(2) {
-        output.message("Applying NVIDIA driver shader profile (UAC prompt)â€¦");
+        output.message("Applying NVIDIA driver shader profile (UAC prompt)…");
         output.note("NVIDIA driver shader heap profile needs one-time administrator approval.");
         if run_nvprofile_elevated(exe, root) {
             output.note("NVIDIA driver shader heap profile applied.");
@@ -66,4 +66,3 @@ pub(crate) fn ensure_nvprofile(exe: &Path, root: &Path, output: &mut Output) {
         }
     }
 }
-

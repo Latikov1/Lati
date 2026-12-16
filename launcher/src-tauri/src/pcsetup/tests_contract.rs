@@ -1,4 +1,4 @@
-﻿use super::*;
+use super::*;
 
 #[test]
 fn windows_check_ids_and_fix_metadata() {
@@ -109,8 +109,8 @@ fn only_system_fix_ids_are_authorized_and_only_two_require_a_runner() {
     }
     for name in [
         crate::config::GAME_EXE,
-        "LATIKOV-launcher.exe",
-        "latikov-launcher.exe",
+        "vodka-launcher.exe",
+        "larp-launcher.exe",
         "custom.dll",
         "missing.exe",
     ] {
@@ -131,4 +131,3 @@ fn only_system_fix_ids_are_authorized_and_only_two_require_a_runner() {
         ));
     }
 }
-

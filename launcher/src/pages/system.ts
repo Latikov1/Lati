@@ -1,4 +1,4 @@
-﻿import { renderRunnerSetup, setupReport } from '../runner-settings'
+import { renderRunnerSetup, setupReport } from '../runner-settings'
 import { backendText } from '../backend-text'
 import { icons } from '../controls'
 import { setNotice } from '../feedback'
@@ -25,7 +25,7 @@ import { open } from '@tauri-apps/plugin-dialog'
 import './system.css'
 
 function renderRuntimeBadgeHtml(status: string): string {
-  if (state.runtimeLoading) return tx('Checkingâ€¦')
+  if (state.runtimeLoading) return tx('Checking…')
   if (status === 'Verified') return tx('Verified')
   if (status === 'Downloading') return tx('Downloading')
   if (status === 'Installed') return tx('Needs repair')
@@ -56,9 +56,9 @@ function renderRuntimeRow(pkg: Package): string {
         ${pkg.status !== 'Verified' ? `<button type="button" class="btn sm ${pkg.status === 'Installed' ? 'primary' : ''}" data-runtime="${id}" data-unavailable="${unavailable}">
           ${pkg.status === 'Installed' ? tx('Repair') : icons.download + tx('Install')}
         </button>` : ''}
-        <button type="button" class="btn sm ghost icon-only component-more" id="more-${id}" popovertarget="actions-${id}" aria-label="${tx('More actions for {0}', t(pkg.title))}">â‹¯</button>
+        <button type="button" class="btn sm ghost icon-only component-more" id="more-${id}" popovertarget="actions-${id}" aria-label="${tx('More actions for {0}', t(pkg.title))}">⋯</button>
         <div popover="auto" id="actions-${id}" class="component-menu" role="group" aria-labelledby="package-${id}">
-          <button type="button" class="btn sm ghost" data-runtime="import" data-package="${id}" data-unavailable="${unavailable}">${icons.upload}${tx('Import fileâ€¦')}</button>
+          <button type="button" class="btn sm ghost" data-runtime="import" data-package="${id}" data-unavailable="${unavailable}">${icons.upload}${tx('Import file…')}</button>
           <button type="button" class="btn sm ghost" data-open-runtime-folder="${id}"${!larpRootDir() ? ' disabled' : ''}>${icons.folder}${tx('Open folder')}</button>
         </div>
       </div>
@@ -86,7 +86,7 @@ function renderRuntimes(): string {
     ${recommended.length ? `<section aria-labelledby="recommended-heading">
       <div class="card-head">
         <h2 class="card-title" id="recommended-heading">${tx('Recommended for your GPU')}</h2>
-        <span class="component-status" data-status="${!pending.length && ready ? 'Verified' : ''}">${state.runtimeLoading ? tx('Checkingâ€¦') : tx('{0}/{1} Verified', verified, recommended.length)}</span>
+        <span class="component-status" data-status="${!pending.length && ready ? 'Verified' : ''}">${state.runtimeLoading ? tx('Checking…') : tx('{0}/{1} Verified', verified, recommended.length)}</span>
         ${pending.length && ready ? `<button type="button" class="btn sm" data-runtime="all">${icons.download}${tx('Install recommended')}</button>` : ''}
       </div>
       ${recommended.map(renderRuntimeRow).join('')}
@@ -95,8 +95,8 @@ function renderRuntimes(): string {
       <div class="card-head"><h2 class="card-title" id="optional-heading">${tx('Optional')}</h2></div>
       ${optional.map(renderRuntimeRow).join('')}
     </section>` : ''}
-    ${!state.packages.length ? `<div class="empty-state">${state.runtimeLoading ? tx('Verifying local runtime SHA-256 digestsâ€¦')
-      : root ? tx('No components found. Recheck all to try again.') : tx('Check the LATIKOV core in Settings â†’ Folders first.')}</div>` : ''}
+    ${!state.packages.length ? `<div class="empty-state">${state.runtimeLoading ? tx('Verifying local runtime SHA-256 digests…')
+      : root ? tx('No components found. Recheck all to try again.') : tx('Check the VODKA core in Settings → Folders first.')}</div>` : ''}
     ${root ? `<div class="runtimes-dir">
       <bdi dir="ltr" class="runtimes-dir-text" title="${esc(root)}">${esc(root)}</bdi>
       <button type="button" class="btn sm icon-only ghost" data-action="copy-runtime-dir" title="${tx('Copy runtime folder path')}" aria-label="${tx('Copy runtime folder path')}">${icons.copy}</button>
@@ -160,11 +160,11 @@ function drawRuntimeProgress(): void {
           ? formatBytes(update.bytes)
           : ''
       const message = backendText(update.message)
-      if (labelEl) labelEl.textContent = sizeText ? `${message} Â· ${sizeText}` : message
+      if (labelEl) labelEl.textContent = sizeText ? `${message} · ${sizeText}` : message
 
       const hasTotal = update.total != null && update.total > 0
       const pct = hasTotal ? Math.min(100, Math.round((Math.min(update.bytes, update.total!) / update.total!) * 100)) : null
-      if (pctEl) pctEl.textContent = pct != null ? `${pct}%` : 'â€¦'
+      if (pctEl) pctEl.textContent = pct != null ? `${pct}%` : '…'
       if (track && fill) {
         track.classList.toggle('indeterminate', !hasTotal)
         fill.style.width = pct != null ? `${pct}%` : '34%'
@@ -221,7 +221,7 @@ async function installRuntimeIds(ids: string[]): Promise<void> {
   try {
     const larpExe = state.config.paths.larpExe
     for (const id of ids) {
-      state.runtimeProgress = { id, message: t('Installing {0}â€¦', id), bytes: 0, total: null }
+      state.runtimeProgress = { id, message: t('Installing {0}…', id), bytes: 0, total: null }
       views.updateChrome()
       drawRuntimeProgress()
       state.packages = await invoke<Package[]>('install_runtimes', { larpExe, id })
@@ -269,7 +269,7 @@ async function runRuntimeAction(act: string, id?: string): Promise<void> {
   state.runtimeLoading = false
   state.runtimeProgress = {
     id: id ?? act,
-    message: 'Preparingâ€¦',
+    message: 'Preparing…',
     bytes: 0,
     total: null,
   }
@@ -405,14 +405,14 @@ async function applyAllSetupFixes(): Promise<void> {
 
 function renderHardware(): string {
   const hw = state.hardware
-  const unknown = state.hardwarePending ? t('Detectingâ€¦') : t('Not reported')
+  const unknown = state.hardwarePending ? t('Detecting…') : t('Not reported')
   const driver = state.setupChecks.find(check => check.id === 'driver')
   // The driver check supplies a version followed by any recommendation.
   const version = driver?.detail.match(/^Version (\d+(?:\.\d+)*)\.(?: |$)/)?.[1]
   const facts = [
     [t('Graphics'), compactGpuName(hw?.gpu)],
     [t('Video memory'), hw?.vramBytes ? formatBytes(hw.vramBytes) : unknown],
-    [t('Driver'), version || (driver?.detail ? backendText(driver.detail) : state.setupLoading ? t('Checkingâ€¦') : t('Not reported'))],
+    [t('Driver'), version || (driver?.detail ? backendText(driver.detail) : state.setupLoading ? t('Checking…') : t('Not reported'))],
     [t('CPU'), hw?.logicalCores ? t('{0} threads', hw.logicalCores) : unknown],
     [t('OS'), hw?.os || unknown],
   ]
@@ -440,7 +440,7 @@ function renderSetupRow(check: SetupCheck): string {
       ${check.fix ? `<div class="runtime-actions" role="group" aria-label="${tx(check.title)}">
         ${flags.map(flag => `<span class="runtime-tag">${esc(flag)}</span>`).join('')}
         <button type="button" class="btn sm ${check.status === 'bad' ? 'primary' : ''}" data-action="setup-fix" data-fix="${esc(check.id)}"${state.setupBusy || state.setupLoading ? ' disabled' : ''}>
-          ${busy ? icons.refresh : ''}<span>${busy ? tx('Applyingâ€¦') : tx(check.fix)}</span>
+          ${busy ? icons.refresh : ''}<span>${busy ? tx('Applying…') : tx(check.fix)}</span>
         </button>
       </div>` : ''}
     </article>`
@@ -458,7 +458,7 @@ function renderSetup(): string {
       <section aria-labelledby="recommendations-heading">
         <div class="card-head">
           <h2 class="card-title" id="recommendations-heading">${tx('PC recommendations')}</h2>
-          ${state.setupLoading ? `<span class="runtime-detail" role="status">${tx('Checkingâ€¦')}</span>` : ''}
+          ${state.setupLoading ? `<span class="runtime-detail" role="status">${tx('Checking…')}</span>` : ''}
           ${fixable.length > 1 ? `<button type="button" class="btn sm" id="setup-apply-all" data-action="setup-apply-all"${state.setupBusy || state.setupLoading ? ' disabled' : ''}>
             ${icons.check}<span>${tx('Apply all recommended ({0})', fixable.length)}</span>
           </button>` : ''}
@@ -533,4 +533,3 @@ export {
   systemPage,
   updateSetupBadge,
 }
-

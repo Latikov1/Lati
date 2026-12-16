@@ -1,4 +1,4 @@
-﻿use anyhow::{Context, Result, ensure};
+use anyhow::{Context, Result, ensure};
 use std::{ffi::OsStr, process::Stdio};
 
 // Tao panics during GTK initialization before a window or dialog can open.
@@ -21,7 +21,7 @@ pub(crate) fn check_desktop() -> Result<()> {
     };
     ensure!(
         display || default_wayland(),
-        "LATIKOV needs a graphical desktop session. Open LATIKOV-launcher from your desktop or use bash linux/run.sh --help for command-line options."
+        "VODKA needs a graphical desktop session. Open vodka-launcher from your desktop or use bash linux/run.sh --help for command-line options."
     );
     Ok(())
 }
@@ -55,4 +55,3 @@ pub(crate) fn startup_error(app: &tauri::AppHandle, message: String) {
         .kind(MessageDialogKind::Error)
         .show(move |_| handle.exit(1));
 }
-

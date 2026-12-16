@@ -1,8 +1,8 @@
-﻿import { renderChoices } from './ui'
+import { renderChoices } from './ui'
 import { getCurrentWebview } from '@tauri-apps/api/webview'
 import { getCurrentWindow } from '@tauri-apps/api/window'
 
-const UI_SCALE_KEY = 'LATIKOV.uiScale'
+const UI_SCALE_KEY = 'vodka.uiScale'
 
 const UI_SCALE_CHOICES: [string, string][] = [
   ['auto', 'Auto'],
@@ -61,4 +61,3 @@ function renderUiScaleControl(): string {
 }
 
 export { applyUiScale, readUiScale, renderUiScaleControl, writeUiScale }
-

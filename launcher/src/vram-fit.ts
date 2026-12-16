@@ -1,4 +1,4 @@
-﻿import { evaluateConfigFit, fitSignature, trimEdits, type ConfigFit } from './budget'
+import { evaluateConfigFit, fitSignature, trimEdits, type ConfigFit } from './budget'
 import { icons } from './controls'
 import { applyPreset } from './graphics-presets'
 import { getLanguage } from './i18n'
@@ -7,7 +7,7 @@ import { state } from './state'
 import { views } from './views'
 import './vram-fit.css'
 
-const storageKey = 'LATIKOV.dismissedVramFit'
+const storageKey = 'vodka.dismissedVramFit'
 let dismissed: string | null = null
 try { dismissed = localStorage.getItem(storageKey) } catch { /* session only */ }
 let lastTrim: { signature: string; dataDir: string; undo: ReturnType<typeof trimEdits>['undo'] } | undefined
@@ -96,4 +96,3 @@ export function handleFitAction(action: 'trim-fit' | 'undo-fit' | 'dismiss-fit')
   }
   views.updateQuickGraphics()
 }
-

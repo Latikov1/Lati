@@ -1,4 +1,4 @@
-﻿import { copyDiagnostics, reportIssue, type DiagnosticLogLine, type DiagnosticStatus } from '../api/diagnostics'
+import { copyDiagnostics, reportIssue, type DiagnosticLogLine, type DiagnosticStatus } from '../api/diagnostics'
 import { backendText } from '../backend-text'
 import { defaultUpscalerMode, icons, launchFields } from '../controls'
 import { flashCopied, setNotice } from '../feedback'
@@ -26,14 +26,14 @@ function refineFailureNotice({ kind, message: raw, startupError, total }: Proces
   }
   if (startupError === 'enhancedBarriers') {
     return {
-      text: 'LATIKOV requires Direct3D 12 enhanced barriers, which are unavailable on the selected GPU (0x887A0004).',
+      text: 'VODKA requires Direct3D 12 enhanced barriers, which are unavailable on the selected GPU (0x887A0004).',
       actions: [{ ...logs, primary: true }],
     }
   }
   if (startupError && typeof startupError === 'object' && 'd3d12' in startupError) {
     const code = '0x' + startupError.d3d12.toString(16).toUpperCase().padStart(8, '0')
     return {
-      text: t('LATIKOV could not initialize Direct3D 12 ({0}). See launcher.log for details.', code),
+      text: t('VODKA could not initialize Direct3D 12 ({0}). See launcher.log for details.', code),
       actions: [{ ...logs, primary: true }],
     }
   }
@@ -56,7 +56,7 @@ function refineFailureNotice({ kind, message: raw, startupError, total }: Proces
   const isPagefileOom = /^Windows ran out of virtual memory \/ pagefile/i.test(raw)
   const gpuCode = /^GPU (?:failure|Driver Reset \/ Device Removed) \(0x(887a000[567])\)/i.exec(raw)?.[1]
   const isVramOom = /^Out of VRAM\b/i.test(raw)
-  if (/internal LATIKOV error|0xc0000409/i.test(raw) && !isVramOom) {
+  if (/internal VODKA error|0xc0000409/i.test(raw) && !isVramOom) {
     return { text: raw, actions: [logs] }
   }
   if (gpuCode) {
@@ -68,8 +68,8 @@ function refineFailureNotice({ kind, message: raw, startupError, total }: Proces
     const details = kind === 'play' && !state.config.launch.gpuCrashDiagnostics
       ? launchFields.find(field => field.key === 'gpuCrashDiagnostics') : undefined
     let text = t('GPU failure (0x{0})', gpuCode.toUpperCase())
-    if (reason) text += ' Â· ' + reason
-    if (details) text += '. ' + [t('Settings'), t('Advanced'), t(details.label)].join(' â†’ ') + '. ' + t(details.description)
+    if (reason) text += ' · ' + reason
+    if (details) text += '. ' + [t('Settings'), t('Advanced'), t(details.label)].join(' → ') + '. ' + t(details.description)
     return { text, actions: [{ ...logs, primary: true }] }
   }
   const missingFixes = state.setupChecks.filter(isBulkSetupFix)
@@ -116,7 +116,7 @@ function refineFailureNotice({ kind, message: raw, startupError, total }: Proces
       }
     }
 
-    // All PC fixes are already applied â€” only suggest settings not yet lowered.
+    // All PC fixes are already applied — only suggest settings not yet lowered.
     const tips: string[] = []
     const tex = String(settingValue('texture_detail') ?? 'default').toLowerCase()
     if (tex === 'default' || tex === 'full' || tex === '0') tips.push(t('lower Texture Detail (-1 or -2)'))
@@ -191,7 +191,7 @@ function renderLogs(): string {
         <label class="search-wrap">
           <span class="search-icon">${icons.search}</span>
           <input class="input" type="search" id="log-search" value="${esc(state.logSearch)}"
-            placeholder="${tx('Filter linesâ€¦')}" aria-label="${tx('Filter log lines')}" autocomplete="off" spellcheck="false">
+            placeholder="${tx('Filter lines…')}" aria-label="${tx('Filter log lines')}" autocomplete="off" spellcheck="false">
         </label>
       </div>
       <div class="console-surface">
@@ -414,4 +414,3 @@ export {
   setAutoScroll,
   showProcessResult,
 }
-
